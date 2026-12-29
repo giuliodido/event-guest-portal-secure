@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Area Riservata | Alice &amp; Marco</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f7eee3" />
+    <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/monogram.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="admin">
+    <header class="site-header solid" data-header>
+      <a class="brand" href="index.html" aria-label="Torna alla homepage">
+        <span class="brand-mark"
+          ><img
+            src="assets/monogram.svg"
+            alt="Monogramma Alice &amp; Marco"
+        /></span>
+        <span class="brand-copy">Alice &amp; Marco</span>
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Apri menu"
+        data-nav-toggle
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" data-nav>
+        <a href="index.html">Homepage</a>
+        <a href="album.html">Album</a>
+      </nav>
+    </header>
+
+    <main class="page-main admin-main">
+      <section class="admin-login section" data-admin-login>
+        <div class="login-card reveal">
+          <p class="eyebrow">Solo per gli sposi</p>
+          <h1>Accedi alla gestione</h1>
+          <form data-admin-login-form>
+            <label
+              >Utente<input
+                type="text"
+                name="username"
+                autocomplete="username"
+                required
+            /></label>
+            <label
+              >Password<input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            /></label>
+            <button class="btn btn-primary full" type="submit">Entra</button>
+            <p class="form-note" data-admin-login-status></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-panel hidden" data-admin-panel>
+        <div class="admin-title-row reveal">
+          <div>
+            <p class="eyebrow">Area sposi</p>
+            <h1>Gestione matrimonio</h1>
+          </div>
+          <button class="btn btn-secondary" type="button" data-admin-logout>
+            Esci
+          </button>
+        </div>
+        <div class="stats-grid" data-admin-stats></div>
+        <div class="admin-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab-target="photos">
+            Album
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="messages">
+            Messaggi
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="quiz">
+            Quiz
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="leaderboard">
+            Classifica quiz
+          </button>
+        </div>
+
+        <section class="admin-tab active" data-tab="photos">
+          <div class="admin-section-head">
+            <div>
+              <p class="card-kicker">Gestione foto</p>
+              <h2>Album</h2>
+            </div>
+            <button class="btn btn-danger" type="button" data-delete-selected>
+              Elimina selezionate
+            </button>
+            <button class="btn btn-secondary" type="button" data-download-selected-admin>
+              Scarica selezionate
+            </button>
+          </div>
+          <div class="admin-photo-grid" data-admin-photos></div>
+          <nav class="pagination" data-admin-photos-pagination aria-label="Pagine foto"></nav>
+        </section>
+
+
+        <section class="admin-tab" data-tab="quiz">
+          <div class="admin-section-head">
+            <div>
+              <p class="card-kicker">Gestione domande</p>
+              <h2>Quiz</h2>
+            </div>
+          </div>
+          <div class="admin-quiz-layout">
+            <form class="quiz-editor" data-quiz-editor>
+              <input type="hidden" name="id" />
+              <label
+                >Domanda<input type="text" name="question" required
+              /></label>
+              <div class="answer-editor">
+                <div class="answer-editor-head">
+                  <label>Risposte</label
+                  ><button class="text-button" type="button" data-add-answer>
+                    Aggiungi risposta
+                  </button>
+                </div>
+                <div data-answer-fields></div>
+              </div>
+              <label
+                >Risposta corretta<select
+                  name="correctIndex"
+                  data-correct-answer
+                  required
+                ></select
+              ></label>
+            <div class="editor-actions">
+                <button class="btn btn-primary" type="submit">
+                  Salva domanda</button
+                ><button class="btn btn-ghost" type="button" data-reset-editor>
+                  Annulla
+                </button>
+              </div>
+              <p class="form-note" data-quiz-editor-status></p>
+            </form>
+            <div>
+              <div class="question-list" data-admin-questions></div>
+              <nav class="pagination" data-admin-questions-pagination aria-label="Pagine domande"></nav>
+              <button class="btn btn-primary hidden" type="button" data-save-question-order>
+                Salva ordine domande
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-tab" data-tab="messages">
+          <div class="admin-section-head">
+            <div>
+              <p class="card-kicker">Libro degli ospiti</p>
+              <h2>Messaggi</h2>
+            </div>
+          </div>
+          <div class="message-list" data-admin-messages></div>
+          <nav class="pagination" data-admin-messages-pagination aria-label="Pagine messaggi"></nav>
+        </section>
+
+        <section class="admin-tab" data-tab="leaderboard">
+          <div class="admin-section-head">
+            <div>
+              <p class="card-kicker">Risultati della sfida</p>
+              <h2>Classifica quiz</h2>
+            </div>
+          </div>
+          <label class="leaderboard-search"
+            >Cerca un invitato<input
+              type="search"
+              placeholder="Nome o cognome"
+              data-leaderboard-search
+          /></label>
+          <ol class="admin-leaderboard-list" data-admin-leaderboard></ol>
+          <nav class="pagination" data-admin-leaderboard-pagination aria-label="Pagine classifica"></nav>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Alice &amp; Marco</p>
+    </footer>
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
